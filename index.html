@@ -122,7 +122,86 @@ body{margin:0;background:#0B141B}
 a{color:#EEF2F4}
 a:hover{opacity:.85}
 a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+
+.share-loc{cursor:pointer;font-family:inherit}
+.share-loc:disabled{opacity:.7;cursor:wait}
+details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:19px;color:#FFFFFF}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";flex:none;font-size:26px;line-height:1;color:#F5B301}
+details.faq[open] summary::after{content:"\2212"}
+details.faq summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:-3px;border-radius:12px}
+.mbar{display:none}
+@media (max-width:760px){
+ h1{font-size:34px!important}
+ .mbar{display:flex;position:fixed;right:0;left:0;bottom:0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0B141B;border-top:1px solid #223445}
+ body{padding-bottom:76px}
+}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "هل تعملون على مدار الساعة؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم، نستقبل الاتصالات والطلبات على مدار الساعة، ونتحرك إليك بأسرع وقت ممكن."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هي الخدمات التي تقدمونها؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "سحب المركبات المتعطلة أو المتضررة ونقل المركبات السليمة، ونقل البضائع على الونش مثل الصرافات الآلية والمولدات الكهربائية وطبالي الخشب."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل تخدمون خارج عمّان؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم، نخدم داخل عمّان وفي جميع أنحاء المملكة الأردنية الهاشمية."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف أطلب الونش؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اتصل بنا أو راسلنا على واتساب، وأخبرنا بموقعك ونوع الخدمة. يمكنك أيضًا الضغط على زر «أرسل موقعي عبر واتساب» ليصلنا موقعك على خرائط جوجل مباشرة."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كم تكلفة سحب سيارة أو نقل بضاعة؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "تختلف الأجرة حسب المسافة ونوع المركبة أو الحمولة. اتصل أو راسلنا بتفاصيل طلبك وسنخبرك بالسعر."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل تسحبون مركبة عالقة في الطين أو خارج الطريق؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم، نسحب المركبات العالقة في الطين أو الخارجة عن الطريق، إضافة إلى المركبات المتعطلة والمتضررة في الحوادث."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما المعلومات التي يجب أن أرسلها عند الطلب؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "موقعك، ونوع الخدمة (سحب مركبة أو نقل بضاعة)، ونوع المركبة أو الحمولة، لنجهّز الونش المناسب."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div dir="rtl" style="width: 100%; display: flex; flex-direction: column; background: #0B141B; color: #EEF2F4; font-family: 'Tajawal', system-ui, sans-serif; font-size: 17px; line-height: 1.7">
@@ -142,6 +221,8 @@ a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 <nav aria-label="القائمة الرئيسية" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-weight: 500">
 <a href="#services" style="text-decoration: none; padding: 10px 0; color: #9FB0BD">خدماتنا</a>
 <a href="#how" style="text-decoration: none; padding: 10px 0; color: #9FB0BD">كيف نعمل</a>
+<a href="#areas" style="text-decoration: none; padding: 10px 0; color: #9FB0BD">مناطق الخدمة</a>
+<a href="#faq" style="text-decoration: none; padding: 10px 0; color: #9FB0BD">أسئلة شائعة</a>
 <a href="#contact" style="text-decoration: none; padding: 10px 0; color: #9FB0BD">تواصل معنا</a>
 <a href="tel:+962786399629" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 8px; background: #F5B301; color: #0B141B; text-decoration: none; font-weight: 700">اتصل الآن</a>
 </nav>
@@ -165,7 +246,12 @@ a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EEF2F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5L3 21z"></path></svg>
 راسلنا واتساب
 </a>
+<button type="button" class="share-loc" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 0 28px; border-radius: 8px; border: 1px solid #F5B301; background: transparent; color: #F5B301; font-weight: 700; font-size: 18px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<span class="share-loc-label">أرسل موقعي عبر واتساب</span>
+</button>
 </div>
+<p id="loc-note" role="status" aria-live="polite" style="margin: 0; min-height: 1.5em; color: #9FB0BD; font-size: 15px"></p>
 </div>
 <div style="flex: 0 1 400px; align-self: center; min-width: 0; background: #111F2A; border: 1px solid #223445; border-radius: 12px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -258,6 +344,53 @@ a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 </div>
 </section>
 
+<!-- Service areas -->
+<section id="areas" style="width: 100%; box-sizing: border-box; padding: 0 24px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 0; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Cairo', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.3; text-wrap: balance; color: #FFFFFF">مناطق الخدمة: ونش في عمّان وكل محافظات الأردن</h2>
+<p style="margin: 0; max-width: 760px; color: #9FB0BD">نخدم جميع محافظات المملكة، ونصل بسرعة إلى مختلف أحياء العاصمة عمّان.</p>
+<h3 style="margin: 0; font-family: 'Cairo', system-ui, sans-serif; font-weight: 800; font-size: 21px; color: #F5B301">المحافظات</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px"><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">عمّان</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">الزرقاء</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">إربد</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">السلط (البلقاء)</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">مادبا</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">المفرق</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">جرش</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">عجلون</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">الكرك</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">الطفيلة</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">معان</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">العقبة</li></ul>
+<h3 style="margin: 0; font-family: 'Cairo', system-ui, sans-serif; font-weight: 800; font-size: 21px; color: #F5B301">من أحياء عمّان</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px"><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">عبدون</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">الصويفية</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">خلدا</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">الجبيهة</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">تلاع العلي</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">صويلح</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">شفا بدران</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">طبربور</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">ماركا</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">القويسمة</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">أبو نصير</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">وسط البلد</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">مرج الحمام</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">ناعور</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">جبل الحسين</li><li style="padding: 8px 16px; border: 1px solid #223445; border-radius: 999px; background: #111F2A; color: #EEF2F4">اللويبدة</li></ul>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="width: 100%; box-sizing: border-box; padding: 0 24px; background: #0F1B25; border-top: 1px solid #223445; border-bottom: 1px solid #223445">
+<div style="max-width: 900px; margin: 0 auto; padding: 80px 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0 0 20px; font-family: 'Cairo', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.3; text-wrap: balance; color: #FFFFFF">أسئلة شائعة عن خدمة الونش</h2>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>هل تعملون على مدار الساعة؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">نعم، نستقبل الاتصالات والطلبات على مدار الساعة، ونتحرك إليك بأسرع وقت ممكن.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>ما هي الخدمات التي تقدمونها؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">سحب المركبات المتعطلة أو المتضررة ونقل المركبات السليمة، ونقل البضائع على الونش مثل الصرافات الآلية والمولدات الكهربائية وطبالي الخشب.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>هل تخدمون خارج عمّان؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">نعم، نخدم داخل عمّان وفي جميع أنحاء المملكة الأردنية الهاشمية.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>كيف أطلب الونش؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">اتصل بنا أو راسلنا على واتساب، وأخبرنا بموقعك ونوع الخدمة. يمكنك أيضًا الضغط على زر «أرسل موقعي عبر واتساب» ليصلنا موقعك على خرائط جوجل مباشرة.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>كم تكلفة سحب سيارة أو نقل بضاعة؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">تختلف الأجرة حسب المسافة ونوع المركبة أو الحمولة. اتصل أو راسلنا بتفاصيل طلبك وسنخبرك بالسعر.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>هل تسحبون مركبة عالقة في الطين أو خارج الطريق؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">نعم، نسحب المركبات العالقة في الطين أو الخارجة عن الطريق، إضافة إلى المركبات المتعطلة والمتضررة في الحوادث.</p>
+</details>
+<details class="faq" style="background: #111F2A; border: 1px solid #223445; border-radius: 12px">
+<summary>ما المعلومات التي يجب أن أرسلها عند الطلب؟</summary>
+<p style="margin: 0; padding: 0 24px 22px; color: #9FB0BD">موقعك، ونوع الخدمة (سحب مركبة أو نقل بضاعة)، ونوع المركبة أو الحمولة، لنجهّز الونش المناسب.</p>
+</details>
+</div>
+</section>
+
 <!-- Contact -->
 <section id="contact" style="width: 100%; box-sizing: border-box; padding: 0 24px; background: #F5B301; color: #0B141B">
 <div style="max-width: 1200px; margin: 0 auto; padding: 64px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
@@ -282,5 +415,32 @@ a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 </footer>
 
 </div>
+<div class="mbar">
+<a href="tel:+962786399629" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; background: #F5B301; color: #0B141B; text-decoration: none; font-weight: 700; font-size: 17px">اتصل الآن</a>
+<button type="button" class="share-loc" style="flex: 1; min-height: 48px; border-radius: 8px; border: 1px solid #F5B301; background: transparent; color: #F5B301; font-weight: 700; font-size: 16px"><span class="share-loc-label">أرسل موقعي</span></button>
+</div>
+<script>
+(function(){
+var WA="962786399629",MSG="مرحباً، أحتاج خدمة ونش. موقعي: ";
+function open(url){window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG+(url||"(سأرسل الموقع يدوياً)"))}
+var btns=document.querySelectorAll(".share-loc"),note=document.getElementById("loc-note");
+function say(t){if(note)note.textContent=t}
+function setLabels(t){for(var i=0;i<btns.length;i++){var l=btns[i].querySelector(".share-loc-label");if(l&&t)l.textContent=t}}
+function busy(b){for(var i=0;i<btns.length;i++)btns[i].disabled=b}
+var orig=[];for(var i=0;i<btns.length;i++){var l=btns[i].querySelector(".share-loc-label");orig.push(l?l.textContent:"")}
+function reset(){busy(false);for(var i=0;i<btns.length;i++){var l=btns[i].querySelector(".share-loc-label");if(l)l.textContent=orig[i]}}
+function go(){
+ if(!navigator.geolocation){say("متصفحك لا يدعم تحديد الموقع. سنفتح واتساب لتكتب موقعك.");open();return}
+ busy(true);setLabels("جاري تحديد موقعك…");say("");
+ navigator.geolocation.getCurrentPosition(function(p){
+  var u="https://www.google.com/maps?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);
+  reset();open(u);
+ },function(){
+  reset();open();
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+for(var j=0;j<btns.length;j++)btns[j].addEventListener("click",go);
+})();
+</script>
 </body>
 </html>
