@@ -10,6 +10,12 @@
 <link rel="alternate" hreflang="ar-JO" href="https://YOUR-DOMAIN.com/">
 <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/">
 <meta name="theme-color" content="#0B141B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ونش عمان">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5B301'/%3E%3Cg fill='none' stroke='%230B141B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 16V8h9v8'/%3E%3Cpath d='M12 11h4l3 3v2h-7'/%3E%3Ccircle cx='7' cy='17' r='1.5'/%3E%3Ccircle cx='16' cy='17' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="geo.region" content="JO-AM">
 <meta name="geo.placename" content="عمّان">
@@ -433,14 +439,17 @@ function go(){
  if(!navigator.geolocation){say("متصفحك لا يدعم تحديد الموقع. سنفتح واتساب لتكتب موقعك.");open();return}
  busy(true);setLabels("جاري تحديد موقعك…");say("");
  navigator.geolocation.getCurrentPosition(function(p){
-  var u="https://www.google.com/maps?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);
+  var u="https://www.google.com/maps/search/?api=1&query="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);
   reset();open(u);
- },function(){
-  reset();open();
+ },function(e){
+  reset();
+  var m=(e&&e.code===1)?"لم يصلنا إذن الموقع. اضغط على أيقونة القفل بجانب رابط الموقع واسمح بالوصول إلى الموقع (Location)، ثم أعد المحاولة. الآن سنفتح واتساب لتكتب موقعك يدويًا.":"تعذر تحديد موقعك. تأكد من تفعيل خدمة الموقع (GPS) في جهازك. الآن سنفتح واتساب لتكتب موقعك يدويًا.";
+  alert(m);open();
  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
 for(var j=0;j<btns.length;j++)btns[j].addEventListener("click",go);
 })();
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
