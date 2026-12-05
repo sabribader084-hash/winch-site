@@ -2,10 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://YOUR-DOMAIN.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar-JO" href="https://YOUR-DOMAIN.com/"/>
+    <image:image><image:loc>https://YOUR-DOMAIN.com/images/og-home.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN.com/body-shop/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar-JO" href="https://YOUR-DOMAIN.com/body-shop/"/>
+    <image:image><image:loc>https://YOUR-DOMAIN.com/images/og-body.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://YOUR-DOMAIN.com/winch/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar-JO" href="https://YOUR-DOMAIN.com/winch/"/>
     <image:image><image:loc>https://YOUR-DOMAIN.com/images/winch-carrying-refrigerated-truck.jpg</image:loc></image:image>
     <image:image><image:loc>https://YOUR-DOMAIN.com/images/crane-truck-with-boom.jpg</image:loc></image:image>
   </url>
